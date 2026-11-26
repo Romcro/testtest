@@ -1,0 +1,750 @@
+/* ===== Design system Le Phoenix — tokens (voir DESIGN_SYSTEM.md) ===== */
+:root {
+  --br: #D94F1E;
+  --brl: #F2733F;
+  --brd: #A83A12;
+  --or: #E6980C;
+  --or-text: #B8770A;
+  --br-ink: #fff;
+  --logo: #D94F1E;
+  --ch: #1A1714;
+  --chm: #2C2825;
+  --ar: #72685F;
+  --sa: #F5EFE6;
+  --sad: #EDE5D8;
+  --wh: #FDFAF7;
+  /* Noto Sans Arabic en repli pour les glyphes arabes uniquement */
+  --ft: 'Poppins', 'Noto Sans Arabic', sans-serif;
+  --fb: 'Plus Jakarta Sans', 'Noto Sans Arabic', sans-serif;
+
+  /* Rôles sémantiques — thème clair */
+  --bg: var(--wh);
+  --surface: var(--wh);
+  --surface-alt: var(--sa);
+  --text: var(--ch);
+  --muted: var(--ar);
+  --line: var(--sad);
+  --hero-bg: var(--ch);
+  --soft-br: #F2E4DC;
+  --soft-br-text: var(--brd);
+  --nav-bg: rgba(253, 250, 247, 0.92);
+  --toast-bg: var(--ch);
+  --toast-text: var(--sa);
+
+  --ease: .18s ease;
+}
+
+/* Thème sombre : fonds Charbon, mêmes accents Braise / Or */
+[data-theme="dark"] {
+  --bg: var(--ch);
+  --surface: var(--chm);
+  --surface-alt: #24201D;
+  --text: var(--wh);
+  --muted: #B3A89C;
+  --line: rgba(255, 255, 255, 0.10);
+  --hero-bg: #12100E;
+  --soft-br: rgba(217, 79, 30, 0.18);
+  --soft-br-text: var(--brl);
+  --nav-bg: rgba(26, 23, 20, 0.92);
+  --toast-bg: var(--wh);
+  --toast-text: var(--ch);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fb);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+/* Le pied de page reste en bas même si le contenu est court */
+main {
+  flex: 1;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1, h2, h3 {
+  font-family: var(--ft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brl);
+  outline-offset: 2px;
+}
+
+/* Décor : disque Or très discret (cf. couverture de la charte) */
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bg-glow::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: var(--or);
+  opacity: .05;
+  bottom: -80px;
+  inset-inline-end: -80px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* ===== Navigation ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--ft);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -.03em;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--br);
+  color: var(--br-ink);
+  display: grid;
+  place-items: center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  transition: color var(--ease);
+}
+
+.nav-links a:hover {
+  color: var(--br);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color var(--ease), color var(--ease);
+}
+
+.icon-btn:hover {
+  border-color: var(--br);
+  color: var(--br);
+}
+
+/* Sélecteur de langue */
+.lang-dropdown {
+  position: relative;
+}
+
+.lang-trigger {
+  height: 40px;
+  padding-inline: 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--fb);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color var(--ease);
+}
+
+.lang-trigger:hover {
+  border-color: var(--br);
+}
+
+/* Pastille = badge Braise */
+.lang-code {
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: var(--soft-br);
+  color: var(--soft-br-text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  min-width: 200px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity var(--ease), transform var(--ease), visibility var(--ease);
+  z-index: 60;
+}
+
+.lang-dropdown.open .lang-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.lang-option {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--fb);
+  font-size: 14px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: start;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.lang-option:hover {
+  background: var(--surface-alt);
+}
+
+.lang-option.active {
+  background: var(--soft-br);
+  color: var(--soft-br-text);
+  font-weight: 600;
+}
+
+.lang-option-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-check {
+  opacity: 0;
+  font-size: 14px;
+}
+
+.lang-option.active .lang-check {
+  opacity: 1;
+}
+
+/* ===== Hero — bloc sombre Charbon (composant .ex-hero) ===== */
+.hero {
+  margin-top: 40px;
+  background: var(--hero-bg);
+  border-radius: 20px;
+  padding: 72px 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  inset-inline-end: -80px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 56px solid var(--br);
+  opacity: .18;
+  pointer-events: none;
+}
+
+.hero > * {
+  position: relative;
+}
+
+/* Sur-titre (label en capitales espacées) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brl);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--or);
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5.5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  color: var(--wh);
+  max-width: 640px;
+  margin-bottom: 20px;
+}
+
+.hero-lead {
+  font-size: 17px;
+  font-weight: 300;
+  color: #A89D92;
+  max-width: 520px;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ===== Boutons — Plein (Agir) / Contour (Choisir) ===== */
+.btn {
+  font-family: var(--fb);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  letter-spacing: .02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--br);
+  color: var(--br-ink);
+  border-color: var(--br);
+  transition: filter var(--ease);
+}
+
+.btn-primary:hover {
+  filter: brightness(.9);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--br);
+  border-color: var(--br);
+  transition: background var(--ease), color var(--ease);
+}
+
+.btn-secondary:hover {
+  background: var(--br);
+  color: var(--br-ink);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Sur le hero sombre, le contour utilise la variante claire */
+.hero .btn-secondary {
+  color: var(--brl);
+  border-color: var(--brl);
+}
+
+.hero .btn-secondary:hover {
+  background: var(--brl);
+  color: var(--ch);
+}
+
+/* ===== Sections ===== */
+.section {
+  padding-block: 80px 0;
+}
+
+.section-header {
+  max-width: 640px;
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.section-header h2::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--or);
+  margin-bottom: 20px;
+}
+
+.section-header p {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* ===== Cartes de service ===== */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface-alt);
+  border-radius: 20px;
+  padding: 36px 32px;
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--br);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ===== Studio & formulaire ===== */
+.studio {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.studio-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 32px;
+}
+
+.studio-panel h3 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  margin-bottom: 6px;
+}
+
+.studio-panel .subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+  letter-spacing: .05em;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--fb);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color var(--ease);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--muted);
+  opacity: .7;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--br);
+}
+
+.input:focus-visible,
+.textarea:focus-visible {
+  outline: 2px solid var(--brl);
+  outline-offset: 1px;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.greeting-box {
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  margin-bottom: 16px;
+}
+
+.greeting-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--br);
+  margin-bottom: 10px;
+}
+
+.greeting-output {
+  font-family: var(--ft);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.locale-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metric-tile {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.metric-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.metric-value {
+  font-family: var(--ft);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--br);
+  letter-spacing: -.01em;
+}
+
+/* ===== Notification ===== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  inset-inline-end: 24px;
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--or);
+}
+
+/* ===== Pied de page — bloc Charbon ===== */
+.site-footer {
+  margin-top: 80px;
+  background: var(--ch);
+  color: var(--ar);
+  padding-block: 40px;
+  font-size: 13px;
+}
+
+[data-theme="dark"] .site-footer {
+  background: #12100E;
+  border-top: 1px solid var(--line);
+}
+
+.footer-copy {
+  color: var(--wh);
+  font-family: var(--ft);
+  font-weight: 600;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Arabe : pas d'espacement de lettres (il casse les liaisons) */
+html[lang="ar"] .badge,
+html[lang="ar"] .greeting-label,
+html[lang="ar"] .metric-label,
+html[lang="ar"] .field label,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] .greeting-output {
+  letter-spacing: 0;
+}
+
+@media (max-width: 900px) {
+  .grid-3,
+  .studio {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    margin-top: 24px;
+    padding: 48px 24px;
+  }
+
+  .section {
+    padding-top: 56px;
+  }
+
+  .studio-panel,
+  .card {
+    padding: 28px 22px;
+  }
+
+  .locale-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    margin-top: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
