@@ -1,0 +1,13 @@
+# Documentation locale (design system, instructions Claude…)
+*.md
+
+# Fichiers système Windows / OneDrive
+Thumbs.db
+desktop.ini
+~$*
+
+# Fichiers système macOS
+.DS_Store
+
+# Éditeur
+.vscode/
